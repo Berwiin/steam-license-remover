@@ -1,137 +1,99 @@
 # 🗑️ Steam License Bulk Remover
 
-A Tampermonkey userscript that automatically removes all complimentary licenses from your Steam account — one by one, with Play/Pause/Stop controls, three speed modes, and automatic 6-hour recovery from rate limiting.
+A Tampermonkey userscript that removes free licenses from your Steam account in bulk. It talks to Steam's own removal endpoint, reads every page of your license list, lets you choose exactly what goes, and paces itself so Steam's rate limit does not stop it for good.
 
 ![Tampermonkey](https://img.shields.io/badge/Tampermonkey-compatible-brightgreen?logo=tampermonkey)
 ![License](https://img.shields.io/github/license/Berwiin/steam-license-remover)
-![Version](https://img.shields.io/badge/version-2.3.0-blue)
-
----
+![Version](https://img.shields.io/badge/version-3.0.0-blue)
 
 ## Why?
 
-Steam accumulates hundreds of free soundtrack and DLC licenses from bundles and promotions. There is no built-in bulk-remove option — every removal requires a manual confirmation. This script automates the entire process.
-
----
+Bundles, giveaways and free promotions fill a Steam account with thousands of soundtracks, demos and DLC you never wanted. Steam has no bulk option, every license needs its own confirmation. This script does it for you.
 
 ## Features
 
-- Removes licenses one by one, automatically confirming Steam's modal dialog
-- **Survives page reloads** — Steam reloads the page after each removal; the script resumes automatically via `sessionStorage`
-- **Three speed modes** — Aggressive, Safe, Ultra Safe
-- **Play / Pause / Stop** controls
-- **Auto-recovery from error 84** — dismisses the error modal and waits exactly 6 hours before resuming; countdown shown in UI
-- Elapsed time counter, error count, current item name
-- Random jitter on all delays to avoid detection patterns
+**Removal**
+* Uses Steam's own `removelicense` endpoint, the same one the Remove button calls. No clicking, no page reloads.
+* Scans every page of your license list (Steam splits it into pages), so nothing is missed.
+* Re-reads all pages at the end of a run to catch leftovers.
 
----
+**Control over what goes**
+* Category chips: Soundtracks, Demos & trailers, DLC & extras, Tools & servers, Games & other. Turn a chip off to keep that kind of item. Patterns work in English, Chinese, Japanese, Korean, Russian, Spanish, French and Italian.
+* An item with several tags is kept if any of its tags is off. Keeping always wins.
+* Protect list: never remove a license you want to keep. Protect one item, or everything that matches your filters at once.
+* Filters on every list: search by name or package ID, acquisition method, acquired date range.
+* "⚠ Likely error 29" tag for items Steam will probably refuse (Free Weekend items, plus acquisition methods that returned error 29 before on your account). Turn it off to save requests.
+
+**Rate limits**
+* Four speed modes, Ultra Safe by default.
+* Burst cooldown: after a set number of removals the script takes a break on its own.
+* Error 84 (rate limited): waits 6 hours (you can change it), then continues by itself. The countdown survives reloads and browser restarts.
+* Unknown errors: the item goes to the end of the queue, after 3 failures it is skipped. 4 failures in a row trigger a 15 minute cooldown.
+
+**Comfort**
+* ▶ Play, ⏸ Pause, ⏹ Stop. Pausing during a cooldown keeps the countdown, Play continues it.
+* A fresh start removes the first item right away, the pause applies after it.
+* Survives reloads and closing the tab. Open the page again and it continues where it left off.
+* Only one tab runs at a time. A second tab shows the status, and takes over if the first one is closed.
+* Live stats, progress bar, ETA with finish time, progress in the tab title.
+* Removed, Skipped and Locked lists with paging. Export of removed licenses to CSV.
+* Optional desktop notification when done or rate limited. Keeps the screen awake while running.
+* Draggable and collapsible panel in Steam colors. Double click the header to put it back in the corner.
 
 ## Installation
 
-1. Install [Tampermonkey](https://www.tampermonkey.net/) for Chrome, Firefox, or Edge
-2. Click **[Install script](https://github.com/Berwiin/steam-license-remover/raw/main/steam-license-remover.user.js)** — Tampermonkey will prompt you to install it
-3. Confirm the install
+1. Install [Tampermonkey](https://www.tampermonkey.net/) (Chrome, Edge, Firefox).
+2. Click **[Install script](https://github.com/Berwiin/steam-license-remover/raw/main/steam-license-remover.user.js)** and confirm in Tampermonkey.
 
-Or manually: open Tampermonkey → **Create new script** → paste the contents of `steam-license-remover.user.js` → Save.
-
----
+If you used v2, this replaces it (same name). Do not keep both enabled.
 
 ## Usage
 
-1. Go to **[store.steampowered.com/account/licenses](https://store.steampowered.com/account/licenses/)**
-2. A panel appears in the top-right corner
-3. Select a mode, then click **▶ Play**
-4. Leave the tab open and in the foreground
+1. Open **[store.steampowered.com/account/licenses](https://store.steampowered.com/account/licenses/)** while signed in.
+2. Press **🔍 Scan**. It reads every page and removes nothing.
+3. Look through the **Queue** tab. Turn off categories you want to keep, protect single items with 🛡.
+4. Pick a mode and press **▶**. Confirm the count.
+5. Leave the tab open. It keeps running in a background tab, the timing just gets a little less precise.
 
-> **Keep the tab active.** Background tabs may throttle JS timers.
+## Speed modes
 
----
+| Mode | Delay between removals | Burst | Cooldown after a burst |
+|------|------------------------|-------|------------------------|
+| ⚡ Aggressive | 5 s + up to 1 s | 8 | 1.5 min |
+| 🛡️ Safe | 15 s + up to 3 s | 8 | 1 to 2 min |
+| 🐢 **Ultra Safe** (default) | 3 min + up to 30 s | 10 | 10 to 15 min |
+| ⚙ Custom | your values | your values | your values |
 
-## Controls
+Valve does not publish the limits for license removal. The values come from testing and from what others report. Ultra Safe is slow on purpose: it is the mode least likely to trigger error 84.
 
-| Button | Action |
-|--------|--------|
-| ▶ **Play** | Start or resume removal |
-| ⏸ **Pause** | Pause — resumes with Play after page reload; cancels any active 6h wait |
-| ⏹ **Stop** | Stop completely — clears the 6h wait timer |
+## Steam error codes
 
-Mode and counter can only be changed when **Paused** or **Stopped**.
+| Code | Meaning | What the script does |
+|------|---------|----------------------|
+| 84 | Rate limited | Waits 6 h (configurable), then continues by itself |
+| 29 | Steam refuses to remove this item | Skips it for good, learns which acquisition methods tend to fail |
+| 24 | Session expired | Stops. Sign in again and press ▶ |
+| other | Unknown error | Moves the item to the end, skips it after 3 failures |
 
----
+## Settings (⚙ Settings in the panel)
 
-## Rate Limit Modes
-
-Valve does not publish rate limits for the license removal endpoint. The values below are derived from [ArchiSteamFarm](https://github.com/JustArchiNET/ArchiSteamFarm) developer findings, community reports, and real-world testing. Each removal triggers a full page reload (~3 s), which is added on top of the pause below.
-
-| Mode | Pause | Jitter | Total / removal | Speed |
-|------|-------|--------|-----------------|-------|
-| ⚡ **Aggressive** | 3 s | ±0.5 s | ~6–7 s | ~10/min |
-| 🛡️ **Safe** | 12 s | ±2 s | ~15–17 s | ~4/min |
-| 🐢 **Ultra Safe** | 30 s | ±3 s | ~33–36 s | ~2/min |
-
-### Burst cooldown
-
-Independent of the pause above, Steam appears to enforce a **burst limit** — roughly 8–12 removals in quick succession before returning error 84, regardless of mode. To stay under this, the script tracks removals since the last cooldown and automatically takes a short break once the burst limit is reached:
-
-| Mode | Burst size | Cooldown |
-|------|-----------|----------|
-| ⚡ Aggressive | 8 removals | 90 s |
-| 🛡️ Safe | 8 removals | 60 s |
-| 🐢 Ultra Safe | 10 removals | 45 s |
-
-The UI shows live progress as `Burst: X/Y`. When the limit is hit, the status changes to `💤 Cooldown – resuming in ...` and the script resumes automatically once the cooldown ends — no error 84 needed.
-
----
-
-## Error 84 — Rate Limit Exceeded
-
-The burst cooldown above should prevent this in normal use. If it still occurs (e.g. shared network, Steam tightened limits), the script falls back to a long wait:
-
-1. The script automatically **dismisses the error modal**
-2. Stores the resume timestamp in `localStorage` (survives browser close)
-3. Switches to **Waiting** state and shows a live countdown
-4. After **6 hours**, automatically resumes from where it left off
-
-Steam's IP ban typically lasts 6+ hours and **resets if you keep hitting the limit during the ban** — so waiting the full 6 hours is intentional.
-
-You can cancel the wait at any time with ⏸ Pause or ⏹ Stop.
-
----
-
-## How it works
-
-```
-Page load → check sessionStorage (state? mode? count?)
-  → state = running → wait pause+jitter → click Remove
-  → Steam modal appears → script clicks OK
-  → Steam reloads page → script re-injects → continues…
-
-  → error 84 → dismiss modal → store resume_at in localStorage
-  → state = waiting → countdown → after 6h → state = running → continue
-```
-
----
-
-## Storage
-
-| Key | Storage | Purpose |
-|-----|---------|---------|
-| `sl_state` | sessionStorage | Current state (running/paused/stopped/waiting) |
-| `sl_removed` | sessionStorage | Removal counter |
-| `sl_errors` | sessionStorage | Error 84 count |
-| `sl_mode` | sessionStorage | Selected mode |
-| `sl_resume_at` | localStorage | Timestamp to resume after 6h wait |
-
----
+* Delay, jitter, burst size, cooldown range (Custom mode)
+* Error 84 wait in hours (all modes)
+* Re-scan at the end to catch leftovers
+* Keep the screen awake
+* Desktop notifications
 
 ## Notes
 
-- Only removes **complimentary** (free) licenses — paid games have no Remove link and are never touched
-- Tested on Chrome with Tampermonkey v5.x (June 2026)
-- Steam's rate limits are IP-based — shared networks may hit limits faster
+* Removing cannot be undone. Most free items can be added again from the store, but delisted or region locked ones are gone for good.
+* Licenses without a Remove button (purchases, gifts, time limited licenses) are never touched. They are listed in the **Locked** tab.
+* Data is stored in your browser only (`localStorage` on store.steampowered.com).
+* The rate limit is tied to your account and IP. Other Steam tools running at the same time can trigger it sooner.
 
----
+## Credits
+
+Ideas and the multilingual category patterns are adapted from [Steam Free License Cleaner](https://github.com/LunaLi-hub/Steam-Free-License-Cleaner-Bulk-Remove-Free-Steam-Licenses) by luna (MIT).
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+MIT, see [LICENSE](LICENSE).
