@@ -6,6 +6,8 @@ A Tampermonkey userscript that removes free licenses from your Steam account in 
 ![License](https://img.shields.io/github/license/Berwiin/steam-license-remover)
 ![Version](https://img.shields.io/badge/version-3.0.0-blue)
 
+<p align="center"><img src="docs/preview.png" alt="License Remover panel on the Steam licenses page" width="434"></p>
+
 ## Why?
 
 Bundles, giveaways and free promotions fill a Steam account with thousands of soundtracks, demos and DLC you never wanted. Steam has no bulk option, every license needs its own confirmation. This script does it for you.
@@ -89,6 +91,21 @@ Valve does not publish the limits for license removal. The values come from test
 * Licenses without a Remove button (purchases, gifts, time limited licenses) are never touched. They are listed in the **Locked** tab.
 * Data is stored in your browser only (`localStorage` on store.steampowered.com).
 * The rate limit is tied to your account and IP. Other Steam tools running at the same time can trigger it sooner.
+
+## Troubleshooting
+
+* **The panel does not show up.** Check that the script is enabled in Tampermonkey and that you are on `store.steampowered.com/account/licenses`. In Chrome, Tampermonkey needs "Allow user scripts" turned on in the extension details.
+* **Error 84 right after starting.** Steam is still blocking you from an earlier run. Let the wait run out, or switch to 🐢 Ultra Safe.
+* **"No Steam session found" or error 24.** Sign in on the store page again, reload it and press ▶.
+* **The queue is empty after a scan.** Check the category chips and the Protected tab.
+* **Start over completely.** Stop the script, then run this in the browser console on the licenses page and reload:
+  ```js
+  Object.keys(localStorage).filter(k => k.startsWith('slr3_')).forEach(k => localStorage.removeItem(k));
+  ```
+
+## Reporting a bug
+
+Open an [issue](https://github.com/Berwiin/steam-license-remover/issues/new/choose) with the script version, browser, mode and the last lines of the Log tab.
 
 ## Credits
 

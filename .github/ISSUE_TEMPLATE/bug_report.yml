@@ -1,0 +1,44 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Script version
+      description: Shown next to the title in the panel, for example v3.0.0
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and userscript manager
+      placeholder: Chrome 131, Tampermonkey 5.3
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [Aggressive, Safe, Ultra Safe, Custom]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The last lines of the Log tab. Remove anything you do not want to share.
+      render: text
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors
+      description: Errors from the browser console (F12), if any
+      render: text
