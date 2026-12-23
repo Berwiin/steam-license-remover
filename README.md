@@ -4,9 +4,12 @@ A Tampermonkey userscript that removes free licenses from your Steam account in 
 
 ![Tampermonkey](https://img.shields.io/badge/Tampermonkey-compatible-brightgreen?logo=tampermonkey)
 ![License](https://img.shields.io/github/license/Berwiin/steam-license-remover)
-![Version](https://img.shields.io/badge/version-3.0.0-blue)
+![Version](https://img.shields.io/badge/version-3.0.1-blue)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20the%20project-ffb21e?logo=kofi&logoColor=white)](https://ko-fi.com/martinfilip)
 
 <p align="center"><img src="docs/preview.png" alt="License Remover panel on the Steam licenses page" width="434"></p>
+
+<p align="center"><b><a href="https://github.com/Berwiin/steam-license-remover/raw/main/steam-license-remover.user.js">Install</a> &nbsp;|&nbsp; <a href="CHANGELOG.md">Changelog</a> &nbsp;|&nbsp; <a href="https://github.com/Berwiin/steam-license-remover/issues/new/choose">Report a bug</a> &nbsp;|&nbsp; <a href="https://ko-fi.com/martinfilip">Support</a></b></p>
 
 ## Why?
 
@@ -106,6 +109,12 @@ Valve does not publish the limits for license removal. The values come from test
 ## Reporting a bug
 
 Open an [issue](https://github.com/Berwiin/steam-license-remover/issues/new/choose) with the script version, browser, mode and the last lines of the Log tab.
+
+## Support the project
+
+<p align="center"><a href="https://ko-fi.com/martinfilip"><img src="docs/img/kofi.svg" width="760" alt="This project runs on coffee. Support it on Ko-fi, ko-fi.com/martinfilip"></a></p>
+
+Click the banner or scan the code with your phone. The same link is in the panel under ☕ Support. A star on GitHub or a bug report helps too.
 
 ## Credits
 
