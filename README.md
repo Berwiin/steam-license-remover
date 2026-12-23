@@ -114,7 +114,11 @@ Open an [issue](https://github.com/Berwiin/steam-license-remover/issues/new/choo
 
 <p align="center"><a href="https://ko-fi.com/martinfilip"><img src="docs/img/kofi.svg" width="760" alt="This project runs on coffee. Support it on Ko-fi, ko-fi.com/martinfilip"></a></p>
 
-Click the banner or scan the code with your phone. The same link is in the panel under ☕ Support. A star on GitHub or a bug report helps too.
+Click the banner or scan the code with your phone. The same link is in the panel under ☕ Support.
+
+<p align="center"><a href="https://github.com/Berwiin/steam-license-remover/stargazers"><img src="https://img.shields.io/github/stars/Berwiin/steam-license-remover?style=for-the-badge&logo=github&label=Star&color=ffb21e&labelColor=161b26" alt="Star on GitHub"></a></p>
+
+<p align="center"><b>⭐ A star on GitHub helps too.</b></p>
 
 ## Credits
 
