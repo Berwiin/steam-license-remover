@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Steam License Bulk Remover
 // @namespace    https://github.com/Berwiin/steam-license-remover
-// @version      3.0.0
+// @version      3.0.1
 // @description  Bulk remove free Steam licenses through Steam's own API. Scans every page, filters by category, acquisition method and date, protect list, 4 speed modes with burst cooldown, automatic 6h recovery from error 84, resumes after reload.
 // @author       Berwiin
 // @match        https://store.steampowered.com/account/licenses*
@@ -29,7 +29,8 @@
   window.__slrLoaded = true;
 
   // ── Constants ─────────────────────────────────────────────────────────────
-  const VERSION    = '3.0.0';
+  const VERSION    = '3.0.1';
+  const KOFI_URL   = 'https://ko-fi.com/martinfilip';
   const BASE_URL   = 'https://store.steampowered.com/account/licenses/';
   const REMOVE_URL = 'https://store.steampowered.com/account/removelicense';
 
@@ -552,6 +553,7 @@
     persist(); saveScan(true);
     const msg = `Removed ${plural(st.runRemoved, 'license')} this run${dur ? ` in ${fmtDur(dur)}` : ''}.`;
     log(`✅ Done. ${msg}`, 'ok');
+    log(`☕ If it helped, you can support the project at ${KOFI_URL.replace('https://', '')}`, 'kofi');
     notify('Steam License Remover: done', msg);
     goIdle();
   }
@@ -934,8 +936,11 @@
 #slr .empty{padding:16px 10px;text-align:center;color:#56707f}
 #slr .pager{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:#8f98a0}
 #slr .pager span{flex:1;text-align:center;font-variant-numeric:tabular-nums}
-#slr .ft{display:flex;flex-wrap:wrap;gap:4px 14px;padding-top:8px;border-top:1px solid #2a3f5a}
-#slr .lnk{background:none;border:0;color:#8f98a0;font-size:11px;padding:0}
+#slr .ft{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding-top:8px;border-top:1px solid #2a3f5a}
+#slr .lnk{background:none;border:0;color:#8f98a0;font-size:11px;padding:0;text-decoration:none}
+#slr a.kofi{margin-left:auto;color:#ffb21e;font-weight:bold}
+#slr a.kofi:hover{filter:brightness(1.2)}
+#slr .log .kofi{color:#ffb21e}
 #slr .timer .lnk{color:inherit;text-decoration:underline}
 `;
 
@@ -1020,10 +1025,11 @@
         <div class="log" data-k="log"></div>
         <div class="ft">
           <button class="lnk" data-k="settings">⚙ Settings</button>
-          <button class="lnk" data-k="export">⬇ Export removed (CSV)</button>
+          <button class="lnk" data-k="export" title="Export the removed licenses as a CSV file">⬇ Export CSV</button>
           <button class="lnk" data-k="reset">↺ Reset stats</button>
           <button class="lnk" data-k="restore">↶ Restore</button>
           <button class="lnk" data-k="clearlog">✕ Clear log</button>
+          <a class="lnk kofi" href="https://ko-fi.com/martinfilip" target="_blank" rel="noopener" title="This project runs on coffee. Support it on Ko-fi">☕ Support</a>
         </div>
       </div>`;
     document.body.appendChild(root);

@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.1
+
+* ☕ Support link to Ko-fi in the panel and in the Done message.
+
 ## 3.0.0
 
 Rewritten from scratch.

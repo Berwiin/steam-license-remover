@@ -4,7 +4,12 @@ A Tampermonkey userscript that removes free licenses from your Steam account in 
 
 ![Tampermonkey](https://img.shields.io/badge/Tampermonkey-compatible-brightgreen?logo=tampermonkey)
 ![License](https://img.shields.io/github/license/Berwiin/steam-license-remover)
-![Version](https://img.shields.io/badge/version-3.0.0-blue)
+![Version](https://img.shields.io/badge/version-3.0.1-blue)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20the%20project-ffb21e?logo=kofi&logoColor=white)](https://ko-fi.com/martinfilip)
+
+<p align="center"><img src="docs/preview.png" alt="License Remover panel on the Steam licenses page" width="434"></p>
+
+<p align="center"><b><a href="https://github.com/Berwiin/steam-license-remover/raw/main/steam-license-remover.user.js">Install</a> &nbsp;|&nbsp; <a href="CHANGELOG.md">Changelog</a> &nbsp;|&nbsp; <a href="https://github.com/Berwiin/steam-license-remover/issues/new/choose">Report a bug</a> &nbsp;|&nbsp; <a href="https://ko-fi.com/martinfilip">Support</a></b></p>
 
 ## Why?
 
@@ -89,6 +94,27 @@ Valve does not publish the limits for license removal. The values come from test
 * Licenses without a Remove button (purchases, gifts, time limited licenses) are never touched. They are listed in the **Locked** tab.
 * Data is stored in your browser only (`localStorage` on store.steampowered.com).
 * The rate limit is tied to your account and IP. Other Steam tools running at the same time can trigger it sooner.
+
+## Troubleshooting
+
+* **The panel does not show up.** Check that the script is enabled in Tampermonkey and that you are on `store.steampowered.com/account/licenses`. In Chrome, Tampermonkey needs "Allow user scripts" turned on in the extension details.
+* **Error 84 right after starting.** Steam is still blocking you from an earlier run. Let the wait run out, or switch to 🐢 Ultra Safe.
+* **"No Steam session found" or error 24.** Sign in on the store page again, reload it and press ▶.
+* **The queue is empty after a scan.** Check the category chips and the Protected tab.
+* **Start over completely.** Stop the script, then run this in the browser console on the licenses page and reload:
+  ```js
+  Object.keys(localStorage).filter(k => k.startsWith('slr3_')).forEach(k => localStorage.removeItem(k));
+  ```
+
+## Reporting a bug
+
+Open an [issue](https://github.com/Berwiin/steam-license-remover/issues/new/choose) with the script version, browser, mode and the last lines of the Log tab.
+
+## Support the project
+
+<p align="center"><a href="https://ko-fi.com/martinfilip"><img src="docs/img/kofi.svg" width="760" alt="This project runs on coffee. Support it on Ko-fi, ko-fi.com/martinfilip"></a></p>
+
+Click the banner or scan the code with your phone. The same link is in the panel under ☕ Support. A star on GitHub or a bug report helps too.
 
 ## Credits
 
